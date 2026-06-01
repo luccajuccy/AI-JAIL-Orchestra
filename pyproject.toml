@@ -1,0 +1,18 @@
+[project]
+name = "ai-jail-orchestra"
+version = "0.1.0"
+description = "Async Flask orchestrator for isolated AI agent project workflows."
+readme = "README.md"
+requires-python = ">=3.6"
+dependencies = [
+    "flask[async]>=2.0,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

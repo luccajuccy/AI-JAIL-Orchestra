@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ORCHESTRA_OS | Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .isolation-blur {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.03);
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(0, 230, 57, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 230, 57, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 230, 57, 0); }
+        }
+        .status-pulse {
+            animation: pulse-glow 2s infinite;
+        }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 255, 65, 0.02) 50%);
+            background-size: 100% 4px;
+        }
+        .glass-border {
+            border: 1px solid rgba(185, 204, 178, 0.1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#3cd7ff",
+                        "tertiary-fixed-dim": "#ffba43",
+                        "on-secondary-container": "#005669",
+                        "outline": "#84967e",
+                        "primary": "#ebffe2",
+                        "secondary-container": "#00d2fd",
+                        "inverse-on-surface": "#313030",
+                        "on-background": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-container": "#201f1f",
+                        "on-tertiary-fixed-variant": "#614000",
+                        "on-tertiary-fixed": "#281800",
+                        "on-primary-fixed": "#002203",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary-fixed": "#ffddaf",
+                        "on-secondary-fixed-variant": "#004e5f",
+                        "surface": "#131313",
+                        "on-tertiary-container": "#835800",
+                        "surface-container-high": "#2a2a2a",
+                        "outline-variant": "#3b4b37",
+                        "secondary": "#a2e7ff",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#72ff70",
+                        "on-surface-variant": "#b9ccb2",
+                        "on-tertiary": "#432c00",
+                        "on-secondary": "#003642",
+                        "on-primary": "#003907",
+                        "inverse-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "background": "#131313",
+                        "primary-fixed-dim": "#00e639",
+                        "secondary-fixed": "#b4ebff",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed": "#001f27",
+                        "tertiary": "#fff8f2",
+                        "primary-container": "#00ff41",
+                        "inverse-primary": "#006e16",
+                        "surface-tint": "#00e639",
+                        "surface-dim": "#131313",
+                        "on-primary-fixed-variant": "#00530e",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#353534",
+                        "on-primary-container": "#007117",
+                        "tertiary-container": "#ffd69b",
+                        "surface-bright": "#393939",
+                        "on-surface": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "container-max-width": "1440px",
+                        "gutter": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "code-mono": ["JetBrains Mono"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "code-mono": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-sm antialiased scanline overflow-x-hidden">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-[280px] border-r border-outline-variant bg-surface-container-low flex flex-col py-8 px-4 z-50">
+<div class="mb-12 px-4">
+<h1 class="font-label-caps text-label-caps text-primary tracking-widest">ORCHESTRA_OS</h1>
+<p class="text-[10px] text-on-surface-variant/60 mt-1 font-code-mono uppercase">INSTANCE_AF-09</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 text-primary font-bold border-l-2 border-primary bg-on-primary-fixed-variant/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-sm tracking-tight">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="memory">memory</span>
+<span class="font-body-sm tracking-tight">Agents</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="sync_alt">sync_alt</span>
+<span class="font-body-sm tracking-tight">Loop</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="font-body-sm tracking-tight">Sandbox</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-body-sm tracking-tight">Logs</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<button class="w-full bg-primary text-on-primary py-3 px-4 font-label-caps text-label-caps active:scale-95 transition-transform">
+                DEPLOY_NEW_JAIL
+            </button>
+<div class="mt-6 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-body-sm" data-icon="person">person</span>
+</div>
+<div>
+<p class="text-[10px] font-label-caps text-on-surface">SYS_ADMIN</p>
+<p class="text-[9px] font-code-mono text-on-surface-variant">LVL_04_CLEARANCE</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Top AppBar -->
+<header class="fixed top-0 left-[280px] right-0 h-16 flex items-center justify-between px-8 bg-surface/80 backdrop-blur-md border-b border-outline-variant z-40">
+<div class="flex items-center gap-6">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">JAIL_ORCHESTRA</h2>
+<div class="flex items-center gap-2 bg-surface-container px-3 py-1.5 border border-outline-variant">
+<div class="w-2 h-2 rounded-full bg-primary-fixed-dim status-pulse"></div>
+<span class="font-label-caps text-label-caps text-primary-fixed-dim">ORCHESTRATOR_ACTIVE</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<input class="bg-surface-container-lowest border border-outline-variant px-4 py-1.5 font-code-mono text-xs w-64 focus:border-secondary transition-colors outline-none text-on-surface" placeholder="QUERY_SYSTEM..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm" data-icon="search">search</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors" data-icon="hub">hub</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors" data-icon="security">security</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors" data-icon="settings">settings</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] pt-24 px-8 pb-12 min-h-screen">
+<!-- Metrics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Isolation Score -->
+<div class="isolation-blur p-6 glass-border relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-2 opacity-20">
+<span class="material-symbols-outlined text-4xl" data-icon="verified_user">verified_user</span>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">ISOLATION_SCORE</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">100%</h3>
+<div class="w-full bg-surface-container-highest h-1 mt-4">
+<div class="bg-primary w-full h-full"></div>
+</div>
+<p class="mt-4 font-code-mono text-[10px] text-primary/60">KERNEL_LEVEL_PROTECTION: ARMED</p>
+</div>
+<!-- Escape Attempts -->
+<div class="isolation-blur p-6 glass-border relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 opacity-20">
+<span class="material-symbols-outlined text-4xl" data-icon="dangerous">dangerous</span>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">ESCAPE_ATTEMPTS</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">0</h3>
+<div class="w-full bg-surface-container-highest h-1 mt-4">
+<div class="bg-error w-0 h-full"></div>
+</div>
+<p class="mt-4 font-code-mono text-[10px] text-on-surface-variant">VIRTUAL_BARRIERS: STABLE</p>
+</div>
+<!-- Active Sandboxes -->
+<div class="isolation-blur p-6 glass-border relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 opacity-20">
+<span class="material-symbols-outlined text-4xl" data-icon="layers">layers</span>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">ACTIVE_SANDBOXES</p>
+<div class="flex items-end gap-3">
+<h3 class="font-headline-lg text-headline-lg text-secondary">24</h3>
+<div class="flex gap-2 mb-2">
+<span class="bg-secondary-fixed-dim/10 text-secondary-fixed-dim border border-secondary-fixed-dim/20 px-1.5 py-0.5 font-label-caps text-[9px]">DOCKER</span>
+<span class="bg-tertiary-fixed-dim/10 text-tertiary-fixed-dim border border-tertiary-fixed-dim/20 px-1.5 py-0.5 font-label-caps text-[9px]">FIRECRACKER</span>
+</div>
+</div>
+<p class="mt-4 font-code-mono text-[10px] text-on-surface-variant">TOTAL_MEMORY_ALLOC: 128GB</p>
+</div>
+</div>
+<!-- Central Visualization & Side Panel -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Loop Visualization -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<div class="isolation-blur glass-border p-8 relative min-h-[500px]">
+<div class="flex justify-between items-center mb-12">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface">RALPH_LOOP_VISUALIZER</h4>
+<p class="font-code-mono text-xs text-on-surface-variant mt-1">STREAMING: PROJECT_ALPHA</p>
+</div>
+<div class="bg-primary/10 border border-primary/20 px-4 py-2 flex items-center gap-3">
+<span class="font-label-caps text-label-caps text-primary">PHASE: TDD_VALIDATION</span>
+<span class="material-symbols-outlined text-primary text-sm animate-spin" data-icon="autorenew" style="animation-duration: 3s">autorenew</span>
+</div>
+</div>
+<!-- Flow Diagram Emulation -->
+<div class="relative h-[300px] flex items-center justify-around">
+<!-- Origin -->
+<div class="flex flex-col items-center gap-4 group">
+<div class="w-16 h-16 border-2 border-outline-variant flex items-center justify-center bg-surface transition-all group-hover:border-primary group-hover:shadow-[0_0_15px_rgba(235,255,226,0.2)]">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary" data-icon="description">description</span>
+</div>
+<span class="font-label-caps text-[10px]">SPEC_INPUT</span>
+</div>
+<!-- Connector -->
+<div class="flex-1 h-[2px] bg-outline-variant relative">
+<div class="absolute top-1/2 left-0 w-2 h-2 bg-primary rounded-full -translate-y-1/2" id="pulse-dot-1"></div>
+</div>
+<!-- Processing -->
+<div class="flex flex-col items-center gap-4 scale-125">
+<div class="w-20 h-20 border-2 border-primary flex items-center justify-center bg-surface-container shadow-[0_0_20px_rgba(235,255,226,0.1)]">
+<span class="material-symbols-outlined text-primary animate-pulse" data-icon="smart_toy">smart_toy</span>
+</div>
+<span class="font-label-caps text-[10px] text-primary">ARCHITECT_GEN</span>
+</div>
+<!-- Connector -->
+<div class="flex-1 h-[2px] bg-outline-variant relative">
+<div class="absolute top-1/2 left-0 w-2 h-2 bg-secondary rounded-full -translate-y-1/2" id="pulse-dot-2"></div>
+</div>
+<!-- Validation -->
+<div class="flex flex-col items-center gap-4 group">
+<div class="w-16 h-16 border-2 border-outline-variant flex items-center justify-center bg-surface transition-all group-hover:border-secondary">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary" data-icon="fact_check">fact_check</span>
+</div>
+<span class="font-label-caps text-[10px]">TEST_RUNNER</span>
+</div>
+</div>
+<!-- Environment Image Context -->
+<div class="mt-8 grid grid-cols-2 gap-4">
+<div class="h-32 bg-surface-container relative overflow-hidden group">
+<img class="w-full h-full object-cover opacity-40 grayscale group-hover:grayscale-0 group-hover:opacity-60 transition-all duration-700" data-alt="A macro shot of a complex computer motherboard with glowing green neon circuits and light paths. The visual style is dark and industrial, with high-contrast lighting highlighting the precision of the hardware. The atmosphere is professional, suggesting advanced AI orchestration and high-security computing architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV_fiX1FYISR_sfTZ2O_uqfD50Q7xgDqWvT89YBB1ldN1LP8xyzHRJV8IDFO_Czp3Gd20NKuAUQGM03f7O19vLIqtsVTAKljRhmWlXMJ2sW7BGvNKOk4wv3v1S7tMmPSNyk9UHNaF-TOdmdORfShLtznPcjqnzftaaD-3VNEaK7XL9UcEs4j9_mShpNbObZg2egWvzyEENETxbfK1pb3SkRsZHjw_rA458kLDsc5Qhlhoh-5Mo_JEt7ClhKXmNGiGwPvLwCa71pjK-"/>
+<div class="absolute inset-0 p-4 flex flex-col justify-end bg-gradient-to-t from-background to-transparent">
+<p class="font-code-mono text-[9px] text-primary">NODE_COMP_ALPHA_01</p>
+</div>
+</div>
+<div class="h-32 bg-surface-container relative overflow-hidden group">
+<img class="w-full h-full object-cover opacity-40 grayscale group-hover:grayscale-0 group-hover:opacity-60 transition-all duration-700" data-alt="A clean, futuristic server room rack with blinking blue and green LEDs indicating active data transfer and isolation processes. The perspective is from a low angle, emphasizing the scale and technological power of the orchestration hub. The color palette is dominated by deep navy blues and sharp primary green accents, maintaining a high-fidelity security aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA80k1fhCF-OPxFSlK3NZBJZlNFXYzK6u1RB7O-VVG-OYoGKMpbgxxA0FovCNzeXIRz-1unvKIUBzEZhBU43e899M2t8rNuMKYojAXha98vEL5OyU16TX8GkSYyK8O2riNjvn4RS_Q010yHjMcOZLw_NKoOWc9hCfbBAWrBSVDNDyfYWXh0DoQVSY9v-b4cm19KbzBwEWhyUeHmLg-Vh1G0jyil0g3Q60QXnBdezRo7CuTxXBLAMeDGns5b57s0ygC5L52D2Rgbbzky"/>
+<div class="absolute inset-0 p-4 flex flex-col justify-end bg-gradient-to-t from-background to-transparent">
+<p class="font-code-mono text-[9px] text-secondary">STORAGE_BUCKET_SECURE_09</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Agent Grid -->
+<div>
+<h4 class="font-label-caps text-label-caps text-on-surface-variant mb-4 px-2">ORCHESTRATED_AGENTS</h4>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<!-- Agent 1 -->
+<div class="bg-surface-container-low border border-outline-variant p-4 hover:border-primary/40 transition-colors">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="architecture">architecture</span>
+</div>
+<span class="bg-primary/10 text-primary px-1.5 py-0.5 font-label-caps text-[8px]">ACTIVE</span>
+</div>
+<p class="font-body-sm font-bold text-on-surface">Frontend Architect</p>
+<div class="mt-4 flex flex-col gap-2">
+<div class="flex justify-between font-code-mono text-[10px]">
+<span class="text-on-surface-variant">TOKENS/S</span>
+<span class="text-on-surface">142.4</span>
+</div>
+<div class="flex justify-between font-code-mono text-[10px]">
+<span class="text-on-surface-variant">CPU_USAGE</span>
+<span class="text-primary">12%</span>
+</div>
+</div>
+</div>
+<!-- Agent 2 -->
+<div class="bg-surface-container-low border border-outline-variant p-4 hover:border-secondary/40 transition-colors">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-xl" data-icon="policy">policy</span>
+</div>
+<span class="bg-secondary/10 text-secondary px-1.5 py-0.5 font-label-caps text-[8px]">ACTIVE</span>
+</div>
+<p class="font-body-sm font-bold text-on-surface">Security Analyst</p>
+<div class="mt-4 flex flex-col gap-2">
+<div class="flex justify-between font-code-mono text-[10px]">
+<span class="text-on-surface-variant">TOKENS/S</span>
+<span class="text-on-surface">89.1</span>
+</div>
+<div class="flex justify-between font-code-mono text-[10px]">
+<span class="text-on-surface-variant">CPU_USAGE</span>
+<span class="text-secondary">4%</span>
+</div>
+</div>
+</div>
+<!-- Agent 3 -->
+<div class="bg-surface-container-low border border-outline-variant p-4 hover:border-tertiary-fixed-dim/40 transition-colors">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 bg-tertiary-fixed-dim/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-xl" data-icon="bug_report">bug_report</span>
+</div>
+<span class="bg-surface-variant text-on-surface-variant px-1.5 py-0.5 font-label-caps text-[8px]">IDLE</span>
+</div>
+<p class="font-body-sm font-bold text-on-surface">Test Engineer</p>
+<div class="mt-4 flex flex-col gap-2">
+<div class="flex justify-between font-code-mono text-[10px]">
+<span class="text-on-surface-variant">TOKENS/S</span>
+<span class="text-on-surface">0.0</span>
+</div>
+<div class="flex justify-between font-code-mono text-[10px]">
+<span class="text-on-surface-variant">CPU_USAGE</span>
+<span class="text-on-surface-variant">1%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Events Log -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<div class="bg-surface-container-lowest border border-outline-variant h-full flex flex-col">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container">
+<h4 class="font-label-caps text-label-caps text-on-surface">EVENT_LOG_STREAM</h4>
+<span class="material-symbols-outlined text-sm text-on-surface-variant" data-icon="filter_list">filter_list</span>
+</div>
+<div class="flex-1 p-4 font-code-mono text-[11px] overflow-y-auto space-y-3" id="log-container">
+<div class="flex gap-3">
+<span class="text-on-surface-variant shrink-0">14:02:11</span>
+<span class="text-primary">[INFO]</span>
+<span class="text-on-surface">Agent Security Analyst assigned to Task: Code Audit</span>
+</div>
+<div class="flex gap-3">
+<span class="text-on-surface-variant shrink-0">14:02:45</span>
+<span class="text-secondary">[SYS]</span>
+<span class="text-on-surface">Sandbox INSTANCE_QA_04 recycled successfully.</span>
+</div>
+<div class="flex gap-3">
+<span class="text-on-surface-variant shrink-0">14:03:02</span>
+<span class="text-primary-fixed-dim">[LOOP]</span>
+<span class="text-on-surface">Project Alpha entered TDD Phase: 42 tests passing.</span>
+</div>
+<div class="flex gap-3">
+<span class="text-on-surface-variant shrink-0">14:05:12</span>
+<span class="text-tertiary-fixed-dim">[WARN]</span>
+<span class="text-on-surface">Memory threshold reached in Container_AF_99. Scaling...</span>
+</div>
+<div class="flex gap-3">
+<span class="text-on-surface-variant shrink-0">14:06:33</span>
+<span class="text-primary">[INFO]</span>
+<span class="text-on-surface">Agent Frontend Architect starting component generation.</span>
+</div>
+<div class="flex gap-3">
+<span class="text-on-surface-variant shrink-0">14:07:01</span>
+<span class="text-secondary">[SYS]</span>
+<span class="text-on-surface">New Firecracker instance initialized for Security Analysis.</span>
+</div>
+</div>
+<div class="p-4 border-t border-outline-variant bg-surface-container/50">
+<div class="flex items-center gap-2">
+<span class="text-primary text-[10px]">&gt;</span>
+<input class="bg-transparent border-none focus:ring-0 p-0 text-[11px] font-code-mono text-on-surface w-full" placeholder="CMD_INPUT..." type="text"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Visual Polish: Decorative Accents -->
+<div class="fixed bottom-0 right-0 p-4 pointer-events-none opacity-20">
+<p class="font-code-mono text-[8px] text-on-surface-variant text-right">
+            AUTH_TOKEN: 771-XA-99-PQ<br/>
+            ENCRYPTION: AES-256-GCM<br/>
+            KERNEL_REV: 6.4.12-ORCH
+        </p>
+</div>
+<script>
+        // Micro-interaction: Pulsing dots in the loop visualizer
+        const dot1 = document.getElementById('pulse-dot-1');
+        const dot2 = document.getElementById('pulse-dot-2');
+        
+        function animateFlow() {
+            let pos1 = 0;
+            let pos2 = 0;
+            
+            setInterval(() => {
+                pos1 += 1;
+                if (pos1 > 100) pos1 = 0;
+                dot1.style.left = pos1 + '%';
+                
+                pos2 += 0.8;
+                if (pos2 > 100) pos2 = 0;
+                dot2.style.left = pos2 + '%';
+            }, 30);
+        }
+
+        // Lightweight atmospheric effect: Simulated log typing
+        const logContainer = document.getElementById('log-container');
+        const mockLogs = [
+            { time: "14:10:05", tag: "[INFO]", tagColor: "text-primary", msg: "Scanning perimeter for latency drift..." },
+            { time: "14:11:22", tag: "[SYS]", tagColor: "text-secondary", msg: "Token limit adjusted for Agent Security Analyst." },
+            { time: "14:12:45", tag: "[LOOP]", tagColor: "text-primary-fixed-dim", msg: "Checkpoint reached: Milestone_04 validation success." }
+        ];
+
+        function addNewLog() {
+            const entry = mockLogs[Math.floor(Math.random() * mockLogs.length)];
+            const div = document.createElement('div');
+            div.className = 'flex gap-3 opacity-0 translate-x-2 transition-all duration-500';
+            div.innerHTML = `
+                <span class="text-on-surface-variant shrink-0">${entry.time}</span>
+                <span class="${entry.tagColor}">${entry.tag}</span>
+                <span class="text-on-surface">${entry.msg}</span>
+            `;
+            logContainer.appendChild(div);
+            setTimeout(() => {
+                div.classList.remove('opacity-0', 'translate-x-2');
+            }, 50);
+            
+            if (logContainer.children.length > 15) {
+                logContainer.removeChild(logContainer.firstElementChild);
+            }
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        window.onload = () => {
+            animateFlow();
+            setInterval(addNewLog, 5000);
+        };
+    </script>
+</body></html>

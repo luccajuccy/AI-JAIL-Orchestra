@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="two-col">
+  <article class="panel">
+    <div class="section-head">
+      <div><small>AGENT_REGISTRY</small><h1>Cadastro de especialista</h1></div>
+      <span class="material-symbols-outlined">memory</span>
+    </div>
+    <form method="post" action="{{ url_for('main.create_agent') }}" class="stack">
+      <label>Nome<input name="name" required placeholder="Sec-Auditor-V4"></label>
+      <label>Modelo<input name="model" required placeholder="gpt-4.1 / llama / claude"></label>
+      <label>Especialidade<input name="specialty" required placeholder="Pentest de APIs"></label>
+      <label>Permissões<textarea name="permissions" rows="3">read:workspace
+write:reports
+network:blocked</textarea></label>
+      <label>Comandos permitidos<textarea name="allowed_commands" rows="3">pytest
+bandit
+pip-audit</textarea></label>
+      <label>Skills.md<textarea name="skills_md" rows="4" placeholder="Capacidades técnicas, limites e protocolo de atuação"></textarea></label>
+      <label>Base MoE<textarea name="knowledge_base" rows="5" placeholder="Manuais, padrões de código, políticas e exemplos"></textarea></label>
+      <button type="submit"><span class="material-symbols-outlined">person_add</span>REGISTRAR_AGENTE</button>
+    </form>
+  </article>
+
+  <article class="panel">
+    <div class="section-head">
+      <div><small>DIRECTORY</small><h2>Especialistas ativos</h2></div>
+      <span>{{ state.agents|length }} active</span>
+    </div>
+    <div class="cards">
+      {% for agent in state.agents %}
+      <div class="agent-card">
+        <div>
+          <small>{{ agent.model }}</small>
+          <h3>{{ agent.name }}</h3>
+          <p>{{ agent.specialty }}</p>
+        </div>
+        <span class="badge">{{ agent.status }}</span>
+        <div class="chips">
+          {% for permission in agent.permissions[:4] %}
+          <span>{{ permission }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+{% endblock %}
+

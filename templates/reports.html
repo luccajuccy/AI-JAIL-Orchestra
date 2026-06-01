@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <div class="section-head">
+    <div><small>FINALIZATION</small><h1>Relatórios e artefatos</h1></div>
+    <span class="material-symbols-outlined">assignment_turned_in</span>
+  </div>
+  {% for run in state.runs %}
+  <article class="report">
+    <div class="run-head"><strong>{{ run.title }}</strong><span class="badge">{{ run.status }}</span></div>
+    <pre>{{ run.report or 'Relatório será gerado quando todas as tarefas concluírem.' }}</pre>
+  </article>
+  {% else %}
+  <div class="empty">Nenhum relatório disponível.</div>
+  {% endfor %}
+</section>
+{% endblock %}
+

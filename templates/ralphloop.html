@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ORCHESTRA_OS | Ralph Loop Visualization</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#3cd7ff",
+                        "tertiary-fixed-dim": "#ffba43",
+                        "on-secondary-container": "#005669",
+                        "outline": "#84967e",
+                        "primary": "#ebffe2",
+                        "secondary-container": "#00d2fd",
+                        "inverse-on-surface": "#313030",
+                        "on-background": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-container": "#201f1f",
+                        "on-tertiary-fixed-variant": "#614000",
+                        "on-tertiary-fixed": "#281800",
+                        "on-primary-fixed": "#002203",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary-fixed": "#ffddaf",
+                        "on-secondary-fixed-variant": "#004e5f",
+                        "surface": "#131313",
+                        "on-tertiary-container": "#835800",
+                        "surface-container-high": "#2a2a2a",
+                        "outline-variant": "#3b4b37",
+                        "secondary": "#a2e7ff",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#72ff70",
+                        "on-surface-variant": "#b9ccb2",
+                        "on-tertiary": "#432c00",
+                        "on-secondary": "#003642",
+                        "on-primary": "#003907",
+                        "inverse-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "background": "#131313",
+                        "primary-fixed-dim": "#00e639",
+                        "secondary-fixed": "#b4ebff",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed": "#001f27",
+                        "tertiary": "#fff8f2",
+                        "primary-container": "#00ff41",
+                        "inverse-primary": "#006e16",
+                        "surface-tint": "#00e639",
+                        "surface-dim": "#131313",
+                        "on-primary-fixed-variant": "#00530e",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#353534",
+                        "on-primary-container": "#007117",
+                        "tertiary-container": "#ffd69b",
+                        "surface-bright": "#393939",
+                        "on-surface": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "container-max-width": "1440px",
+                        "gutter": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "code-mono": ["JetBrains Mono"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "code-mono": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-active {
+            box-shadow: 0 0 15px rgba(0, 230, 57, 0.3);
+            border-color: #00e639 !important;
+        }
+        .cyber-pulse {
+            animation: pulse-blue 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-blue {
+            0%, 100% { opacity: 1; stroke-width: 2px; }
+            50% { opacity: 0.5; stroke-width: 4px; }
+        }
+        .scroll-hide::-webkit-scrollbar { display: none; }
+        .glass-panel {
+            background: rgba(28, 27, 27, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(132, 150, 126, 0.1);
+        }
+        .terminal-text {
+            text-shadow: 0 0 5px rgba(0, 230, 57, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-sm antialiased overflow-hidden">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[280px] border-r border-outline-variant dark:border-outline-variant bg-surface-container-low flex flex-col h-full py-margin-desktop px-4 z-50">
+<div class="mb-12">
+<h1 class="font-label-caps text-label-caps text-primary tracking-widest">ORCHESTRA_OS</h1>
+<p class="text-[10px] text-on-surface-variant/60 font-code-mono mt-1">INSTANCE_AF-09</p>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<!-- Dashboard (Inactive) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-sm tracking-tight">Dashboard</span>
+</a>
+<!-- Agents (Inactive) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="memory">memory</span>
+<span class="font-body-sm tracking-tight">Agents</span>
+</a>
+<!-- Loop (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded text-primary font-bold border-l-2 border-primary bg-on-primary-fixed-variant/10 hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="sync_alt">sync_alt</span>
+<span class="font-body-sm tracking-tight">Loop</span>
+</a>
+<!-- Sandbox (Inactive) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="font-body-sm tracking-tight">Sandbox</span>
+</a>
+<!-- Logs (Inactive) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-body-sm tracking-tight">Logs</span>
+</a>
+</div>
+<button class="mt-auto bg-primary text-on-primary py-3 px-4 font-label-caps text-label-caps tracking-widest hover:brightness-110 active:scale-95 transition-all">
+            DEPLOY_NEW_JAIL
+        </button>
+</nav>
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-16 px-margin-desktop ml-[280px] bg-surface/80 backdrop-blur-md docked full-width top-0 sticky z-40 border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">JAIL_ORCHESTRA</span>
+<span class="bg-secondary-container/20 text-secondary px-2 py-0.5 font-label-caps text-[10px] rounded border border-secondary/30">SYSTEM_STABLE</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative w-64">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded px-4 py-1.5 text-xs font-code-mono focus:ring-1 focus:ring-primary focus:border-primary outline-none text-on-surface" placeholder="QUERY_LOGS..." type="text"/>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors" data-icon="hub">hub</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors" data-icon="security">security</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors" data-icon="settings">settings</span>
+</div>
+<div class="w-8 h-8 rounded bg-surface-container-highest border border-outline-variant flex items-center justify-center overflow-hidden">
+<img alt="Administrator Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiYzoj9udKheLJ5ImGcYFgKbHpjI18tIZa86B9rzJ662mcBochhTiiKadWtbXHx6KOXdU_yKlupUM-vt4zyjbFrkMNr6AG4hMOSViM8ZQkBs4bx185cdyrtzUYonxezYQQ_9Mh_UkA97K7iMjKCtp7ZH3eZunqfrcqmvuOvn61Lo1WiSlc1ttosJ1Ow2zdwvpyvZZlUnQx0MH35rToydeJ6N6WCMkCjWk3o8MEymssXXYRgPU6G6_EPwQerMpAyY93raRudLz4idjD"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] h-[calc(100vh-64px)] overflow-hidden bg-background p-8 grid grid-cols-12 grid-rows-6 gap-6">
+<!-- Ralph Loop Visualization (Center Stage) -->
+<section class="col-span-12 row-span-3 glass-panel rounded relative overflow-hidden flex flex-col items-center justify-center p-6 border border-outline-variant/30">
+<div class="absolute top-4 left-4 flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary-fixed shadow-[0_0_8px_#72ff70]"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">ACTIVE_FLOW: RALPH_V2.0</span>
+</div>
+<!-- Loop SVG Connections -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" viewbox="0 0 1000 400">
+<defs>
+<lineargradient id="flowGrad" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#3cd7ff" stop-opacity="0"></stop>
+<stop offset="50%" stop-color="#3cd7ff" stop-opacity="1"></stop>
+<stop offset="100%" stop-color="#3cd7ff" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Cyclic Lines -->
+<path d="M150,200 L300,200 M400,200 L550,200 M650,200 L800,200" fill="none" stroke="rgba(60, 215, 255, 0.2)" stroke-width="1"></path>
+<path class="cyber-pulse" d="M850,230 Q500,350 150,230" fill="none" stroke="rgba(60, 215, 255, 0.4)" stroke-dasharray="8 8" stroke-width="2"></path>
+<!-- Feedback Loop indicators -->
+<circle cx="500" cy="305" fill="#3cd7ff" r="3">
+<animate attributename="cx" dur="4s" from="850" repeatcount="indefinite" to="150"></animate>
+</circle>
+</svg>
+<!-- Loop Nodes -->
+<div class="flex items-center justify-around w-full max-w-5xl z-10">
+<!-- Node 1: Implement -->
+<div class="flex flex-col items-center gap-4 transition-all duration-500 group">
+<div class="w-20 h-20 rounded border-2 border-outline-variant flex items-center justify-center bg-surface transition-all duration-300 group-hover:border-secondary">
+<span class="material-symbols-outlined text-3xl" data-icon="code">code</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">IMPLEMENT</span>
+</div>
+<!-- Node 2: Unit Test -->
+<div class="flex flex-col items-center gap-4 transition-all duration-500 group">
+<div class="w-20 h-20 rounded border-2 border-outline-variant flex items-center justify-center bg-surface transition-all duration-300 group-hover:border-secondary">
+<span class="material-symbols-outlined text-3xl" data-icon="biotech">biotech</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">UNIT_TEST</span>
+</div>
+<!-- Node 3: Review -->
+<div class="flex flex-col items-center gap-4 scale-110 transition-all duration-500" id="active-node">
+<div class="w-20 h-20 rounded border-2 border-primary glow-active flex items-center justify-center bg-primary-fixed-dim/10 shadow-[0_0_20px_rgba(0,230,57,0.2)]">
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="fact_check">fact_check</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary">REVIEW_PHASE</span>
+<div class="flex gap-1 mt-1">
+<div class="w-1 h-1 rounded-full bg-primary animate-ping"></div>
+<div class="w-1 h-1 rounded-full bg-primary animate-ping" style="animation-delay: 0.2s"></div>
+<div class="w-1 h-1 rounded-full bg-primary animate-ping" style="animation-delay: 0.4s"></div>
+</div>
+</div>
+<!-- Node 4: Auto-Correction -->
+<div class="flex flex-col items-center gap-4 transition-all duration-500 group">
+<div class="w-20 h-20 rounded border-2 border-outline-variant flex items-center justify-center bg-surface transition-all duration-300 group-hover:border-secondary">
+<span class="material-symbols-outlined text-3xl" data-icon="magic_button">magic_button</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">AUTO_CORRECT</span>
+</div>
+<!-- Node 5: Deploy -->
+<div class="flex flex-col items-center gap-4 transition-all duration-500 group">
+<div class="w-20 h-20 rounded border-2 border-outline-variant flex items-center justify-center bg-surface transition-all duration-300 group-hover:border-secondary">
+<span class="material-symbols-outlined text-3xl" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">DEPLOY</span>
+</div>
+</div>
+</section>
+<!-- Real-time Code Stream -->
+<div class="col-span-4 row-span-3 glass-panel rounded flex flex-col border border-outline-variant/30 overflow-hidden">
+<div class="p-3 border-b border-outline-variant/30 bg-surface-container-high flex justify-between items-center">
+<span class="font-label-caps text-[10px] tracking-widest text-secondary">WORKSPACE: RALPH_MAIN.py</span>
+<span class="material-symbols-outlined text-xs text-on-surface-variant" data-icon="terminal">terminal</span>
+</div>
+<div class="flex-grow p-4 font-code-mono text-[12px] leading-relaxed overflow-y-auto scroll-hide bg-black/40">
+<div class="text-blue-400">import</div> <span class="text-white">jail_orchestra</span> <span class="text-blue-400">as</span> <span class="text-white">jo</span><br/>
+<div class="text-blue-400">class</div> <span class="text-yellow-200">AutonomousAgent</span>:<br/>
+                  <div class="text-blue-400">def</div> <span class="text-yellow-200">__init__</span>(self, jail_id):<br/>
+                    self.jail = jo.connect(jail_id)<br/>
+                    self.status = <span class="text-green-300">"INITIALIZING"</span><br/>
+<br/>
+                  <div class="text-blue-400">def</div> <span class="text-yellow-200">run_cycle</span>(self):<br/>
+                    <span class="text-on-surface-variant"># Trigger Ralph Loop</span><br/>
+                    result = self.jail.execute_loop(<span class="text-secondary">"RALPH_V2"</span>)<br/>
+                    <div class="text-blue-400">if</div> result.success:<br/>
+                      <span class="text-primary-fixed terminal-text">print("NODE_REVIEW: SUCCESS")</span><br/>
+                      self.deploy()<br/>
+                    <div class="text-blue-400">else</div>:<br/>
+                      self.correct(result.error_stack)<br/>
+<br/>
+<div class="inline-block w-2 h-4 bg-primary animate-pulse ml-1"></div>
+</div>
+</div>
+<!-- Sandbox Logs & Test Results -->
+<div class="col-span-8 row-span-3 grid grid-cols-2 gap-6">
+<!-- Sandbox Logs -->
+<div class="glass-panel rounded flex flex-col border border-outline-variant/30 overflow-hidden">
+<div class="p-3 border-b border-outline-variant/30 bg-surface-container-high flex justify-between items-center">
+<span class="font-label-caps text-[10px] tracking-widest text-on-surface">DOCKER_CONTAINER_OUTPUT</span>
+<span class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-code-mono text-[9px] text-secondary">RUNNING_09:22:11</span>
+</span>
+</div>
+<div class="flex-grow p-4 font-code-mono text-[11px] space-y-2 overflow-y-auto scroll-hide bg-surface-container-lowest text-on-surface-variant" id="log-container">
+<p>[09:22:01] <span class="text-white">SYSTEM:</span> Initializing jail isolation layer...</p>
+<p>[09:22:04] <span class="text-white">SYSTEM:</span> Networking bridge established (eth0).</p>
+<p>[09:22:05] <span class="text-secondary">RALPH:</span> Starting IMPLEMENTATION cycle.</p>
+<p>[09:22:08] <span class="text-secondary">RALPH:</span> Code injected into virtual workspace.</p>
+<p>[09:22:10] <span class="text-primary-fixed">TEST:</span> 14/15 assertions passed.</p>
+<p>[09:22:10] <span class="text-error">ERROR:</span> IndexOutOfBounds in module 'payload_processor.py'</p>
+<p>[09:22:11] <span class="text-tertiary-fixed">LOOP:</span> Re-routing error to prompt optimizer...</p>
+<p>[09:22:12] <span class="text-white">SYSTEM:</span> Waiting for next orchestration pulse...</p>
+<p class="animate-pulse">_</p>
+</div>
+</div>
+<!-- Test Results Bento -->
+<div class="grid grid-rows-2 gap-6">
+<div class="glass-panel rounded border border-outline-variant/30 p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-on-surface-variant">TDD_SUCCESS_RATE</span>
+<span class="material-symbols-outlined text-primary-fixed" data-icon="query_stats">query_stats</span>
+</div>
+<div class="flex items-end gap-4 mt-2">
+<span class="font-headline-lg text-headline-lg text-primary-fixed">94.2%</span>
+<span class="text-[10px] text-primary-fixed-dim pb-2">+2.4% FROM LAST_SESSION</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden mt-4">
+<div class="h-full bg-primary shadow-[0_0_10px_#00e639]" style="width: 94%"></div>
+</div>
+</div>
+<div class="glass-panel rounded border border-outline-variant/30 p-4 flex flex-col gap-3">
+<span class="font-label-caps text-label-caps text-on-surface-variant">LIVE_TEST_ASSERTIONS</span>
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-code-mono text-on-surface">MEMORY_ISOLATION</span>
+<span class="material-symbols-outlined text-sm text-primary-fixed" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-code-mono text-on-surface">ESCAPE_PREVENTION</span>
+<span class="material-symbols-outlined text-sm text-primary-fixed" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-code-mono text-on-surface">LATENCY_STRESS</span>
+<span class="material-symbols-outlined text-sm text-error" data-icon="cancel" style="font-variation-settings: 'FILL' 1;">cancel</span>
+</div>
+<div class="flex items-center justify-between opacity-50">
+<span class="text-[10px] font-code-mono text-on-surface">PAYLOAD_INTEGRITY</span>
+<span class="material-symbols-outlined text-sm" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Visual Polish: Atmosphere Background -->
+<div class="fixed inset-0 pointer-events-none z-[-1] opacity-30">
+<div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="absolute top-0 left-0 w-full h-full opacity-[0.03]" style="background-image: radial-gradient(#ffffff 1px, transparent 0); background-size: 24px 24px;"></div>
+</div>
+<script>
+        // Micro-interactions for the Ralph Loop
+        const logContainer = document.getElementById('log-container');
+        const logs = [
+            "OPTIMIZER: Adjusting context window to 128k tokens.",
+            "JAIL_OS: Revoking write permissions on /root.",
+            "UNIT_TEST: Running suite 'SecurityEscalation'...",
+            "REVIEW: Human-in-the-loop bypass requested... Denied.",
+            "RALPH: Correction cycle #4 initiated.",
+            "SYSTEM: Container ID AF-09 resource usage within limits.",
+            "DEPLOY: Pushing image to registry.local:5000"
+        ];
+
+        function addLog() {
+            const time = new Date().toLocaleTimeString('en-GB', { hour12: false });
+            const logText = logs[Math.floor(Math.random() * logs.length)];
+            const p = document.createElement('p');
+            p.innerHTML = `[${time}] <span class="text-secondary">SYSTEM:</span> ${logText}`;
+            p.className = 'opacity-0 transition-opacity duration-500';
+            logContainer.appendChild(p);
+            
+            setTimeout(() => { p.classList.remove('opacity-0'); }, 10);
+            
+            if (logContainer.children.length > 20) {
+                logContainer.removeChild(logContainer.children[0]);
+            }
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        setInterval(addLog, 3000);
+
+        // Simulated node switching for the loop
+        const nodes = document.querySelectorAll('main section .flex-col');
+        let activeIndex = 2; // REVIEW_PHASE
+
+        function cycleNodes() {
+            nodes[activeIndex].className = "flex flex-col items-center gap-4 transition-all duration-500 group";
+            const iconDiv = nodes[activeIndex].querySelector('.rounded');
+            iconDiv.className = "w-20 h-20 rounded border-2 border-outline-variant flex items-center justify-center bg-surface transition-all duration-300 group-hover:border-secondary";
+            const label = nodes[activeIndex].querySelector('span:nth-of-type(2)');
+            label.className = "font-label-caps text-label-caps text-on-surface-variant";
+            
+            // Remove ping indicators if any
+            const existingPing = nodes[activeIndex].querySelector('.flex.gap-1');
+            if(existingPing) existingPing.remove();
+
+            activeIndex = (activeIndex + 1) % nodes.length;
+
+            const activeNode = nodes[activeIndex];
+            activeNode.className = "flex flex-col items-center gap-4 scale-110 transition-all duration-500";
+            const activeIconDiv = activeNode.querySelector('.rounded');
+            activeIconDiv.className = "w-20 h-20 rounded border-2 border-primary glow-active flex items-center justify-center bg-primary-fixed-dim/10 shadow-[0_0_20px_rgba(0,230,57,0.2)]";
+            const activeLabel = activeNode.querySelector('span:nth-of-type(2)');
+            activeLabel.className = "font-label-caps text-label-caps text-primary";
+            
+            const pingDiv = document.createElement('div');
+            pingDiv.className = "flex gap-1 mt-1";
+            pingDiv.innerHTML = `<div class="w-1 h-1 rounded-full bg-primary animate-ping"></div><div class="w-1 h-1 rounded-full bg-primary animate-ping" style="animation-delay: 0.2s"></div><div class="w-1 h-1 rounded-full bg-primary animate-ping" style="animation-delay: 0.4s"></div>`;
+            activeNode.appendChild(pingDiv);
+        }
+
+        setInterval(cycleNodes, 6000);
+    </script>
+</body></html>

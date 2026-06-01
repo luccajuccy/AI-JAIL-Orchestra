@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel loop-hero">
+  <div class="section-head">
+    <div><small>ACTIVE_FLOW</small><h1>Ralph Loop</h1></div>
+    <span class="badge">IMPLEMENT_TEST_REVIEW_SECURITY_INTEGRATE</span>
+  </div>
+  <div class="loop-nodes">
+    {% for icon, label in [('code','Implement'),('biotech','Test'),('rate_review','Review'),('security','Security'),('merge','Integrate')] %}
+    <div class="loop-node"><span class="material-symbols-outlined">{{ icon }}</span><strong>{{ label }}</strong></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div><small>TASK_MATRIX</small><h2>Execução distribuída</h2></div>
+    <span data-refresh-indicator>live</span>
+  </div>
+  {% for run in state.runs %}
+  <div class="run-block">
+    <div class="run-head"><strong>{{ run.title }}</strong><span class="badge">{{ run.status }}</span></div>
+    {% for task in run.tasks %}
+    <div class="task-row">
+      <div>
+        <strong>{{ task.title }}</strong>
+        <small>{{ task.description }}</small>
+      </div>
+      <span>{{ task.loop_iteration }}/5</span>
+      <span>{{ task.sandbox_id or 'sandbox destroyed' }}</span>
+      <span class="badge">{{ task.status }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">Submeta um projeto no dashboard para iniciar o loop.</div>
+  {% endfor %}
+</section>
+{% endblock %}
+

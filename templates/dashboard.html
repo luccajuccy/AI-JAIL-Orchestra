@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="grid metrics">
+  <article class="panel metric">
+    <span class="material-symbols-outlined">verified_user</span>
+    <small>ISOLATION_SCORE</small>
+    <strong>{{ state.metrics.isolation_score }}%</strong>
+    <p>KERNEL_LEVEL_PROTECTION: ARMED</p>
+  </article>
+  <article class="panel metric">
+    <span class="material-symbols-outlined">dangerous</span>
+    <small>ESCAPE_ATTEMPTS</small>
+    <strong>{{ state.metrics.escape_attempts }}</strong>
+    <p>VIRTUAL_BARRIERS: STABLE</p>
+  </article>
+  <article class="panel metric">
+    <span class="material-symbols-outlined">deployed_code</span>
+    <small>ACTIVE_SANDBOXES</small>
+    <strong data-bind="active_sandboxes">{{ state.metrics.active_sandboxes }}</strong>
+    <p>EPHEMERAL_JAILS: MONITORED</p>
+  </article>
+</section>
+
+<section class="two-col">
+  <article class="panel">
+    <div class="section-head">
+      <div><small>PROJECT_REQUEST</small><h1>Submeter especificação Markdown</h1></div>
+      <span class="material-symbols-outlined">markdown</span>
+    </div>
+    <form method="post" action="{{ url_for('main.submit_project') }}" class="stack">
+      <label>Título<input name="title" placeholder="Sistema de tickets seguro"></label>
+      <label>Markdown<textarea name="markdown" rows="13" required># Projeto
+- Criar backend Flask async
+- Construir dashboard operacional
+- Adicionar testes automatizados
+- Gerar relatório de segurança</textarea></label>
+      <button type="submit"><span class="material-symbols-outlined">rocket_launch</span>ORQUESTRAR_PROJETO</button>
+    </form>
+  </article>
+
+  <article class="panel">
+    <div class="section-head">
+      <div><small>LIVE_EVENTS</small><h2>Telemetria do maestro</h2></div>
+      <span class="material-symbols-outlined">terminal</span>
+    </div>
+    <div class="log" data-live-log>
+      {% for event in state.events[:12] %}
+      <p><time>{{ event.time }}</time><span>[{{ event.channel }}]</span> {{ event.message }}</p>
+      {% else %}
+      <p><time>--</time><span>[system]</span> aguardando atividade</p>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div><small>RECENT_RUNS</small><h2>Execuções</h2></div>
+    <span>{{ state.runs|length }} runs</span>
+  </div>
+  <div class="table">
+    {% for run in state.runs[:6] %}
+    <div class="row">
+      <strong>{{ run.title }}</strong>
+      <span>{{ run.tasks|length }} tarefas</span>
+      <span class="badge">{{ run.status }}</span>
+    </div>
+    {% else %}
+    <div class="empty">Nenhum projeto submetido ainda.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
